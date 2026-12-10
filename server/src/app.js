@@ -20,8 +20,13 @@ const reportRoutes = require('./routes/reportRoutes');
 const app = express();
 
 // Middlewares
+const corsOrigin =
+  process.env.CORS_ORIGIN === '*'
+    ? true
+    : process.env.CORS_ORIGIN || (process.env.VERCEL ? true : 'http://localhost:5173');
+
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  origin: corsOrigin,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
